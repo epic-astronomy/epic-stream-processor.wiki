@@ -76,7 +76,7 @@ Options:
                                   Defaults to 3x3
   -R, --reason TEXT               Short description for the reason to monitor
                                   this source (e.g., Detect FRBs)  [required]
-  -A, --author TEXT               Author's name  [required]
+  -A, --author TEXT               Author\'s name  [required]
   -wb, --watch-begin TEXT         UTC time to begin watching the source.
                                   Defaults to now.         Use the format
                                   YYYY-MM-DDThh:mm:ss.ssss.
@@ -88,6 +88,7 @@ Options:
   --help                          Show this message and exit.
 
 ```
-
+> All the times must be specified in UTC
+Any source can be watched in two modes: ```continuous``` or ```timed```. The default duration of ```timed``` observation is 7 days from the start of injection. If no ```--watch-begin``` is specified, the pixel extraction will begin immediately. 
 ## Internal design
 The imaging data from the EPIC-imager is transported into the stream processor using UNIX domain sockets (UDS). Previous implementation used gRPC as the backend for communication
