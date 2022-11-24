@@ -82,6 +82,8 @@ The peak performance is about half of the expected peak double-precision perform
 ## Discussion
 The main intent of these profiling runs is to understand the hotspots in the EPIC imager and multiple ways where we may be able to optimize the imager have been identified. 
 
+TODO: expand this section
+
 # References
 - [Carl Pearson 2020, Using Nsight Compute and Nsight Systems](https://www.carlpearson.net/pdf/20200416_nsight.pdf)
 - [NVIDIA Nsight Systems User Guide](https://docs.nvidia.com/nsight-systems/pdf/UserGuide.pdf)
