@@ -80,7 +80,9 @@ XGrid, although bandwidth bound similarly to XGrid and FFT, it has as >80% bandw
 The peak performance is about half of the expected peak double-precision performance (fig above). Both these metrics suggest that we can improve the SM throughput by shifting the work from a different kernel into XGrid.
 
 ## Discussion
-The main intent of these profiling runs is to understand the hotspots in the EPIC imager and multiple ways where we may be able to optimize the imager have been identified. 
+The main intent of these profiling runs is to understand the hotspots in the EPIC imager and multiple ways where we may be able to optimize the imager have been identified. While FFT and XGrid appear to be the main hotspots, the high memory throughput compared to lower SM throughput in all the kernels suggests that the total runtime can be reduced by coalescing these kernels. This will be different from launching these kernels in sequence using streams that operate on chunks of the data simultaneously. Both methods must be compared to determine the best possible approach. 
+
+While the current profiling is exclusive to the GPU, CPU profiling is necessary to understand the impact of ring buffers and whether we need to switch to lock-free ring buffers.
 
 TODO: expand this section
 
