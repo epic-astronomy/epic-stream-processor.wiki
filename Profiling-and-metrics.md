@@ -71,8 +71,16 @@ The theoretical warp occupancy (fraction of the total available active warps occ
 
 Furthermore, the above figure shows that the warp occupancy can be improved by increasing block size. 
 
+### XGrid
+XGrid, although bandwidth bound similarly to XGrid and FFT, it has as >80% bandwidth usage (see figure below).
 
+![image](https://user-images.githubusercontent.com/4162508/203678892-2584babd-b108-4288-ab92-55ccd2460782.png)
+![image](https://user-images.githubusercontent.com/4162508/203678979-6238ebe0-8601-4a4b-b59d-e3378405a12e.png)
 
+The peak performance is about half of the expected peak double-precision performance (fig above). Both these metrics suggest that we can improve the SM throughput by shifting the work from a different kernel into XGrid.
+
+## Discussion
+The main intent of these profiling runs is to understand the hotspots in the EPIC imager and multiple ways where we may be able to optimize the imager have been identified. 
 
 # References
 - [Carl Pearson 2020, Using Nsight Compute and Nsight Systems](https://www.carlpearson.net/pdf/20200416_nsight.pdf)
