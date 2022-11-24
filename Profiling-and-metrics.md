@@ -59,8 +59,17 @@ The first roofline in the above figure indicates the peak double-precision perfo
 >TODO: Improve global memory accesses in VGrid. However, note that this step only takes about 7% of the total process time, and hence should be prioritized below the rest.
 
 ### vector_2d_fft
+The FFT kernel is also bandwidth bound similar to the VGrid kernel. The FLOPS/bytes (3.06) is higher than the expected double-precision roofline (0.57) suggesting the amount of work done per byte is near the optimal value.
 
+![image](https://user-images.githubusercontent.com/4162508/203670528-5e20494f-bebd-4914-98f9-cab06de118e8.png)
+![image](https://user-images.githubusercontent.com/4162508/203671353-75de93f1-c126-4dc8-b050-6e064653fb82.png)
 
+The theoretical warp occupancy (fraction of the total available active warps occupied) is, however, only 50%. It is because the shared memory required by all the active warps is greater than the available memory (see figure below) that is restricting the warp occupancy to 50%.
+
+![image](https://user-images.githubusercontent.com/4162508/203671257-a3942405-d9c0-405a-9711-c64e45b5d043.png)
+![image](https://user-images.githubusercontent.com/4162508/203671871-60470b60-f028-473d-b5fd-700eb7328d60.png)
+
+Furthermore, the above figure shows that the warp occupancy can be improved by increasing block size. 
 
 
 
