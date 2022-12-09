@@ -1,3 +1,15 @@
+# CPU Metrics
+EPIC imager's first iteration uses Bifrost to construct a pipeline that images the sky. The pipeline performs multiple CPU-based and GPU-based operations. The CPU part of the pipeline performs the following tasks using independent blocks:
+- Receive packets, sort and store them in a time-major layout (data dimensions: `time, chan, ant, pol, real_imag`)
+- Decimate the channels if need be (or average the channels on a GPU)
+- Post-process the image for further storage
+These individual blocks communicate using ring-buffers, which implement a locking mechanism for appropriate storage and retrieval by multiple producers and receivers. 
+
+## Packet Capture
+The packets can either be received using the regular `recvfrom` or `recvfrom_zcopy` from libvma or using the verbs API. The current implementation uses libvma with recvfrom_zcopy. Each packet begins with a 128-bit CHIPS format header followed by the data. Because these packets are sent using UDP, they are unordered and hence need to be ordered before sending out them 
+
+-TBD-
+
 # GPU Kernels
 Here I will detail the profiling results of EPIC's first Bifrost-based iteration. Briefly, the EPIC code creates a pipeline where the data streams move through multiple processing (or Operating) blocks (e.g., `DecimationOp) via ring buffers. Based on the user-specified settings, the EPIC program may produce images up to a bandwidth of 3.3 MHz at all four (XX, YY, XY, YX) polarizations. Each Op-block is run on a separate thread, bound to its own CPU, while the entire process currently utilizes only one of the two available GPUs on the EPIC node at SV. Below I will only describe results pertaining to the GPU and I will post CPU profiling on a separate thread.
 
